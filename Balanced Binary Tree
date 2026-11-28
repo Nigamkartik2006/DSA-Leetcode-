@@ -1,0 +1,39 @@
+ Given a binary tree, determine if it is height-balanced.
+
+
+
+
+
+
+Solution
+
+class Solution {
+    public boolean isBalanced(TreeNode root) {
+        if(root==null){
+            return true;
+        }
+        Queue<TreeNode> q=new LinkedList<>();
+        q.add(root);
+        while(!q.isEmpty()){
+            TreeNode element=q.poll();
+            int leftHeight=height(element.left);
+            int rightHeight=height(element.right);
+            if(Math.abs(leftHeight-rightHeight)>1){
+                return false;
+            }
+            if(element.left!=null){
+                q.add(element.left);
+            }
+            if(element.right!=null){
+                q.add(element.right);
+            }
+        }
+        return true;
+    }
+    public int height(TreeNode root){
+        if(root==null){
+            return 0;
+        }
+        return 1+Math.max(height(root.left),height(root.right));
+    }
+}
