@@ -1,0 +1,35 @@
+Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).
+
+
+Solution
+
+class Solution {
+    public boolean isSymmetric(TreeNode root) {
+        Queue<TreeNode> leftTree= new LinkedList<>();
+        Queue<TreeNode> rightTree= new LinkedList<>();
+        if(root==null){
+            return true;
+        }
+        leftTree.add(root.left);
+        rightTree.add(root.right);
+        while(!leftTree.isEmpty() && !rightTree.isEmpty()){
+            TreeNode first=leftTree.poll();
+            TreeNode second = rightTree.poll();
+            if(first== null && second == null){
+                continue;
+            }
+           else if(first==null || second == null){
+                return false;
+            }
+            else if (first.val != second.val){
+                return false;
+            }
+            leftTree.add(first.left);
+            leftTree.add(first.right);
+
+            rightTree.add(second.right);
+            rightTree.add(second.left);
+        }
+        return true;
+    }
+}
