@@ -1,0 +1,37 @@
+You are given the root of a binary tree that consists of exactly 3 nodes: the root, its left child, and its right child.
+
+Return true if the value of the root is equal to the sum of the values of its two children, or false otherwise.You are given the root of a binary tree that consists of exactly 3 nodes: the root, its left child, and its right child.
+
+Return true if the value of the root is equal to the sum of the values of its two children, or false otherwise.
+
+Solution
+
+class Solution {
+    public boolean checkTree(TreeNode root) {
+        if(root==null){
+            return false;
+        }
+        Queue<TreeNode> queue= new LinkedList<>();
+        int sum=0;
+        queue.add(root);
+        while(!queue.isEmpty()){
+            TreeNode temp= queue.poll();
+            if(temp.left!=null){
+                queue.add(temp.left);
+                sum+=temp.left.val;
+            }
+            if(temp.right!=null){
+                queue.add(temp.right);
+                sum+=temp.right.val;
+            }
+
+        }
+
+        if(sum==root.val){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+}
