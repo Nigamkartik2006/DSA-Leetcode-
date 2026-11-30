@@ -1,0 +1,32 @@
+Given the root of a binary tree, return the sum of all left leaves.
+
+A leaf is a node with no children. A left leaf is a leaf that is the left child of another node.
+
+
+Solution
+
+class Solution {
+    public int sumOfLeftLeaves(TreeNode root) {
+        if(root==null){
+            return 0;
+        }
+        Queue<TreeNode> queue= new LinkedList<>();
+        queue.add(root);
+        int sum=0;
+        while(!queue.isEmpty()){
+            TreeNode elem=queue.poll();
+            if(elem.left!=null){
+                if(elem.left.left==null && elem.left.right==null){
+                    sum+=elem.left.val;
+                }
+                else{
+                    queue.add(elem.left);
+                }
+            }
+            if(elem.right!=null){
+                queue.add(elem.right);
+            }
+        }
+        return sum;
+    }
+}
