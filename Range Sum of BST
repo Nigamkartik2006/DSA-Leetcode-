@@ -1,0 +1,27 @@
+Given the root node of a binary search tree and two integers low and high, return the sum of values of all nodes with a value in the inclusive range [low, high].
+
+Solution
+
+class Solution {
+    public int rangeSumBST(TreeNode root, int low, int high) {
+        Queue<TreeNode> queue= new LinkedList<>();
+        int sum=0;
+        queue.add(root);
+        while(!queue.isEmpty()){
+            TreeNode elem=queue.poll();
+            if(elem.val>=low && elem.val<=high){
+                sum+=elem.val;
+            }
+            if(elem.left!=null){
+                queue.add(elem.left);
+                 
+            }
+             if(elem.right!=null){
+                queue.add(elem.right);
+                 
+        }}
+
+        return sum;
+    }
+        }
+
