@@ -1,0 +1,40 @@
+Given a n-ary tree, find its maximum depth.
+
+The maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.
+
+Nary-Tree input serialization is represented in their level order traversal, each group of children is separated by the null value (See examples).
+
+
+Solution
+
+
+class Solution {
+    public int maxDepth(Node root) {
+        Queue<Node> queue = new LinkedList<>();
+        int level = 0;
+
+        if(root == null){
+            return 0;
+        }
+
+        queue.add(root);
+
+        while(!queue.isEmpty()){
+            int NodeCount = queue.size();
+
+            while(NodeCount > 0){
+                Node element = queue.poll();
+
+                for(Node child : element.children){
+                    queue.add(child);
+                }
+
+                NodeCount--;
+            }
+
+            level++;
+        }
+
+        return level;
+    }
+}
