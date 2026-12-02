@@ -1,0 +1,26 @@
+You are given the root of a binary search tree (BST) and an integer val.
+
+Find the node in the BST that the node's value equals val and return the subtree rooted with that node. If such a node does not exist, return null.
+
+Solution
+
+
+class Solution {
+    public TreeNode searchBST(TreeNode root, int val) {
+        Queue<TreeNode> queue= new LinkedList<>();
+        queue.add(root);
+        while(!queue.isEmpty()){
+            TreeNode elem= queue.poll();
+            if(elem.val==val){
+                return elem;
+            }
+            if(elem.left!=null){
+                queue.add(elem.left);
+            }
+            if(elem.right!=null){
+                queue.add(elem.right);
+            }
+        }
+        return null;
+    }
+}
