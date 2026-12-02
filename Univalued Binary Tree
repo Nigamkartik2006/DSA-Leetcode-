@@ -1,0 +1,30 @@
+A binary tree is uni-valued if every node in the tree has the same value.
+
+Given the root of a binary tree, return true if the given tree is uni-valued, or false otherwise.
+
+
+
+Solution
+
+
+
+class Solution {
+    public boolean isUnivalTree(TreeNode root) {
+        Queue<TreeNode>queue= new LinkedList<>();
+        queue.add(root);
+        int temp=root.val;
+        while(!queue.isEmpty()){
+            TreeNode elem=queue.poll();
+            if(elem.left!=null){
+                queue.add(elem.left);
+            }
+            if(elem.right!=null){
+                queue.add(elem.right);
+            }
+            if(elem.val!=temp){
+                return false;
+            }
+        }
+        return true;
+    }
+}
