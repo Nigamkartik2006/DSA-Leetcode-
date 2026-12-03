@@ -1,0 +1,31 @@
+iven the root of a binary tree, invert the tree, and return its root.
+
+
+Solution
+
+class Solution {
+    public TreeNode invertTree(TreeNode root) {
+        if(root == null) return root;
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(root);
+
+        while(!queue.isEmpty()) {
+            TreeNode elem = queue.poll();
+
+            TreeNode temp = elem.left;
+            elem.left = elem.right;
+            elem.right = temp;
+
+            if(elem.left != null) {
+                queue.add(elem.left);
+            }
+
+            if(elem.right != null) {
+                queue.add(elem.right);
+            }
+        }
+
+        return root;
+    }
+}
