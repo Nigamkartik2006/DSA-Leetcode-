@@ -1,0 +1,45 @@
+Given the root of a binary tree, return the sum of values of nodes with an even-valued grandparent. If there are no nodes with an even-valued grandparent, return 0.
+
+A grandparent of a node is the parent of its parent if it exists.
+
+
+Solution
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int sumEvenGrandparent(TreeNode root) {
+        Queue<TreeNode>queue= new LinkedList<>();
+        queue.add(root)…            }
+            if(elem.right!=null){
+                if(elem.right.left!=null){
+                    sum+=elem.right.left.val;
+                }
+                if(elem.right.right!=null){
+                    sum+=elem.right.right.val;
+                }
+            }
+           }
+            if(elem.left!=null){
+                queue.add(elem.left);
+            }
+            if(elem.right!=null){
+                queue.add(elem.right);
+            }
+        }
+        return sum;
+    }
+}
