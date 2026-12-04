@@ -1,0 +1,55 @@
+Given two binary search trees root1 and root2, return a list containing all the integers from both trees sorted in ascending order.
+
+
+Solution
+
+class Solution {
+    public List<Integer> getAllElements(TreeNode root1, TreeNode root2) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        Queue<TreeNode> queue = new LinkedList<>();
+
+        if(root1 != null){
+            queue.add(root1);
+        }
+
+        while(!queue.isEmpty()){
+            TreeNode elem = queue.poll();
+
+            list.add(elem.val);
+
+            if(elem.left != null){
+                queue.add(elem.left);
+            }
+
+            if(elem.right != null){
+…   queue.add(elem.right);
+            }
+        }
+
+        Queue<TreeNode> q = new LinkedList<>();
+
+        if(root2 != null){
+            q.add(root2);
+        }
+
+        while(!q.isEmpty()){
+            TreeNode ele = q.poll();
+
+            list.add(ele.val);
+
+            if(ele.left != null){
+                q.add(ele.left);
+            }
+
+            if(ele.right != null){
+                q.add(ele.right);
+            }
+        }
+
+        Collections.sort(list);
+
+        return list;
+    }
+}
