@@ -1,0 +1,50 @@
+You are given the root of a binary tree.
+
+Return all root-to-leaf paths in any order.
+
+A leaf is a node with no children.
+
+
+
+
+
+Solution
+
+class Solution {
+    public List<String> binaryTreePaths(TreeNode root) {
+
+        List<String> ans = new ArrayList<>();
+
+        if(root == null) {
+            return ans;
+        }
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        Queue<String> path = new LinkedList<>();
+
+        queue.add(root);
+        path.add(String.valueOf(root.val));
+
+        while(!queue.isEmpty()) {
+
+            TreeNode elem = queue.poll();
+            String str = path.poll();
+
+            if(elem.left == null && elem.right == null) {
+                ans.add(str);
+            }
+
+            if(elem.left != null) {
+                queue.add(elem.left);
+                path.add(str + "->" + elem.left.val);
+            }
+
+            if(elem.right != null) {
+                queue.add(elem.right);
+                path.add(str + "->" + elem.right.val);
+            }
+        }
+
+        return ans;
+    }
+}
