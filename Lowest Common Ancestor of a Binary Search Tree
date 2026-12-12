@@ -1,0 +1,48 @@
+Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.
+
+According to the definition of LCA on Wikipedia: “The lowest common ancestor is defined between two nodes p and q as the lowest node in T that has both p and q as descendants (where we allow a node to be a descendant of itself).”
+
+
+SOlution
+
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+
+class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+         Queue<TreeNode>queue= new LinkedList<>();
+        HashMap<TreeNode,TreeNode> parent= new HashMap<>();
+        queue.add(root);
+        parent.put(root,null);
+        while(!queue.isEmpty()){
+            TreeNode elem…ht);
+            }
+        }
+        List<TreeNode> list1= new ArrayList<>();
+        while(p!=null){
+            list1.add(p);
+            p=parent.get(p);
+        }
+        List<TreeNode>list2= new ArrayList<>();
+        while(q!=null){
+            list2.add(q);
+            q=parent.get(q);
+        }
+        for(TreeNode a:list1){
+            for(TreeNode b:list2){
+                if(a==b){
+                    return a;
+                }
+            }
+        }
+            return null;
+    }
+}
