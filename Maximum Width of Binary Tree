@@ -1,0 +1,59 @@
+Given the root of a binary tree, return the maximum width of the given tree.
+
+The maximum width of a tree is the maximum width among all levels.
+
+The width of one level is defined as the length between the end-nodes (the leftmost and rightmost non-null nodes), where the null nodes between the end-nodes that would be present in a complete binary tree extending down to that level are also counted into the length calculation.
+
+It is guaranteed that the answer will in the range of a 32-bit signed integer.
+
+
+Solution
+
+
+class Solution {
+
+    class Pair {
+        TreeNode node;
+        long idx;
+
+        Pair(TreeNode node, long idx) {
+            this.node = node;
+            this.idx = idx;
+        }
+    }
+
+    public int widthOfBinaryTree(TreeNode root) {
+
+        if(root == null) return 0;
+
+        Queue<Pair> q = new LinkedList<>();
+        q.add(new Pair(root, 0));
+
+        int maxWidth = 0;
+
+        while(!q.isEmpty()) {
+
+            int level = q.size();
+
+            long stIdx = q.peek().idx;
+         …  Pair curr = q.poll();
+
+                long currIdx = curr.idx - stIdx;
+
+                endIdx = currIdx;
+
+                if(curr.node.left != null) {
+                    q.add(new Pair(curr.node.left, currIdx * 2 + 1));
+                }
+
+                if(curr.node.right != null) {
+                    q.add(new Pair(curr.node.right, currIdx * 2 + 2));
+                }
+            }
+
+            maxWidth = Math.max(maxWidth, (int)(endIdx + 1));
+        }
+
+        return maxWidth;
+    }
+}
