@@ -1,0 +1,47 @@
+You are given the root of a binary tree with unique values, and an integer start. At minute 0, an infection starts from the node with value start.
+
+Each minute, a node becomes infected if:
+
+The node is currently uninfected.
+The node is adjacent to an infected node.
+Return the number of minutes needed for the entire tree to be infected.
+
+
+Solution
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int amountOfTime(TreeNode root, int start) {
+        Queue<TreeNode> queue= new LinkedList<>();
+        HashMap<T…ght)){
+                    queue.add(ele.right);
+                    visited.add(ele.right);
+                    flag=true;
+                }
+                 if(map.containsKey(ele) && !visited.contains(map.get(ele))) {
+                    queue.add(map.get(ele));
+                    visited.add(map.get(ele));
+                    flag = true;
+                }
+
+                }
+                if(flag){
+                    time++;
+                }}
+                return time;
+            }
+}
