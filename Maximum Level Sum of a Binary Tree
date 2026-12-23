@@ -1,0 +1,48 @@
+Given the root of a binary tree, the level of its root is 1, the level of its children is 2, and so on.
+
+Return the smallest level x such that the sum of all the values of nodes at level x is maximal.
+
+Solution
+
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int maxLevelSum(TreeNode root) {
+        Queue<TreeNode>queue=new LinkedList<>();
+        queue.add(root);
+      …elem.val;
+                if(elem.left!=null){
+                    queue.add(elem.left);
+                }
+                if(elem.right!=null){
+                    queue.add(elem.right);
+                }
+            }
+            list.add(sum);
+
+        }
+        int max=Integer.MIN_VALUE;
+        int ans=0;
+        for(int i=0;i<list.size();i++){
+            if(list.get(i)>max){
+                max=list.get(i);
+                ans=i+1;
+            }
+        }
+        return ans;
+          }
+}
