@@ -1,0 +1,43 @@
+You are given the root of a binary search tree (BST), where the values of exactly two nodes of the tree were swapped by mistake. Recover the tree without changing its structure.
+
+Solution
+
+
+class Solution {
+
+    int index = 0;
+
+    public void recoverTree(TreeNode root) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        inorder(root, list);
+
+        Collections.sort(list);
+
+        TreeNode newRoot = update(root, list);
+
+    }
+
+    void inorder(TreeNode root, ArrayList<Integer> list) {
+
+        if(root == null) return;
+
+        inorder(root.left, list);
+        list.add(root.val);
+        inorder(root.right, list);
+    }
+
+    TreeNode update(TreeNode root, ArrayList<Integer> list) {
+
+        if(root == null) return null;
+
+        update(root.left, list);
+
+        root.val = list.get(index++);
+
+        update(root.right, list);
+
+        return root;
+    }
+}
