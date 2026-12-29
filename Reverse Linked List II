@@ -1,0 +1,49 @@
+Given the head of a singly linked list and two integers left and right where left <= right, reverse the nodes of the list from position left to position right, and return the reversed list.
+
+
+
+
+ Solution
+
+
+ 
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+
+        Stack<ListNode> stack = new Stack<>();
+
+        ListNode ptr = head;
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+
+        ListNode prev = dummy;
+
+        // Reach node before left
+        for(int i = 1; i < left; i++) {
+            prev = prev.next;
+        }
+
+        // Store nodes in stack
+        ListNode curr = prev.next;
+
+        for(int i = left; i <= right; i++) {
+            stack.push(curr);
+            curr = curr.next;
+        }
+
+        // Reconnect reversed nodes
+        ListNode tail = prev.next;
+
+        while(!stack.isEmpty()) {
+            prev.next = stack.pop();
+            prev = prev.next;
+        }
+
+        // Connect remaining list
+        prev.next = curr;
+
+        return dummy.next;
+    }
+}
+
