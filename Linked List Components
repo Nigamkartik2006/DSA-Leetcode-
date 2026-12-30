@@ -1,0 +1,40 @@
+You are given the head of a linked list containing unique integer values and an integer array nums that is a subset of the linked list values.
+
+Return the number of connected components in nums. A connected component is a non-empty, maximal sequence of consecutive nodes in the linked list such that every node's value belongs to nums.
+
+ 
+
+
+
+Solution
+
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public int numComponents(ListNode head, int[] nums) {
+        ListNode ptr= head;
+        HashSet<Integer> set = new HashSet<>();
+        for(int i=0;i<nums.length;i++){
+             set.add(nums[i]);
+        }
+        int count=0;
+        while(ptr!=null){
+           if(set.contains(ptr.val) &&(ptr.next==null || !set.contains(ptr.next.val))){
+            count++;
+           }
+             ptr=ptr.next;   
+            }
+            
+        
+        return count;
+    }
+}
